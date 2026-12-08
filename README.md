@@ -1,2 +1,2 @@
 # Leetcode-Solutions
-![LeetCode Stats](https://vercel.app)
+![Priyanshu_iitb](https://vercel.app)
