@@ -4,7 +4,6 @@ public:
     {
         vector<vector<string>> ans;
         vector<string> v;
-        string s1="";
         func(ans,v,s,0);
         return ans;
     }
