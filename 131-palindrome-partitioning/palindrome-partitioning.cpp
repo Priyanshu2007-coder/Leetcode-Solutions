@@ -1,11 +1,11 @@
 class Solution {
 public:
-    vector<vector<string>> partition(string s) 
+    
+    bool check(int start,int end,string &s)
     {
-        vector<vector<string>> ans;
-        vector<string> v;
-        func(ans,v,s,0);
-        return ans;
+        for(int i=start;i<=(start+end)/2;i++)
+         if(s[i]!=s[start+end-i])return false;
+        return true; 
     }
     void func(vector<vector<string>> &ans,vector<string> &v,string &s,int start)
     {
@@ -16,18 +16,19 @@ public:
        }
        for(int pos=start;pos<(int)s.size();pos++)
        {
-           if(!check(start,pos,s))
-            continue;
-           else
-            {v.push_back(s.substr(start,pos-start+1));}
+           if(check(start,pos,s))
+           {
+           v.push_back(s.substr(start,pos-start+1));
            func(ans,v,s,pos+1);
            v.pop_back(); 
+           }
        } 
     }
-    bool check(int start,int end,string &s)
+    vector<vector<string>> partition(string s) 
     {
-        for(int i=start;i<=(start+end)/2;i++)
-         if(s[i]!=s[start+end-i])return false;
-        return true; 
+        vector<vector<string>> ans;
+        vector<string> v;
+        func(ans,v,s,0);
+        return ans;
     }
 };
