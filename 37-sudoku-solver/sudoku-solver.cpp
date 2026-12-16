@@ -2,6 +2,7 @@ class Solution {
 public:
     void solveSudoku(vector<vector<char>>& board) 
     {
+        ios::sync_with_stdio(false);
         solve(board,0,0);
         //cout<<board;
     }
