@@ -1,40 +1,49 @@
 class Solution {
 public:
-    void solveSudoku(vector<vector<char>>& board) 
-    {
-        solve(board,0,0);
-    }
-    bool solve(vector<vector<char>>& board,int i,int j)
-    {
-        if(j==9){return solve(board,i+1,0);}
-        if(i==9)return true;
-        char c=board[i][j];
-        if(c!='.'){return solve(board,i,j+1);}
-        bool possible;
-        for(c='1';c<='9';c++)
-        {
-            possible=true;
-            for(int k=0;k<9;k++)
-            {
-                if(board[i][k]==c || board[k][j]==c){possible=false;break;}
+    void solveSudoku(vector<vector<char>>& board) {
+        vector<vector<bool>> rows(9, vector<bool>(9, false));
+        vector<vector<bool>> column(9, vector<bool>(9, false));
+        vector<vector<bool>> box(9, vector<bool>(9, false));
+
+        // arrays initialised with false value
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (board[i][j] != '.') {
+                    int d = board[i][j] - '1';
+                    int b = (i / 3) * 3 + (j / 3);
+                    rows[i][d] = true;
+                    column[j][d] = true;
+                    box[b][d] = true;
+                }
             }
-            if(!possible)continue;
-            int row=(i/3)*3,col=(j/3)*3;
-            for(int r=row;r<row+3;r++)
-            {
-                if(r==i)continue;
-             for(int cl=col;cl<col+3;cl++)
-             {
-                if(cl==j)continue;
-                if(board[r][cl]==c){possible=false;break;}
-             }
-             if(!possible)break;
-            }
-            if(!possible)continue;
-            board[i][j]=c;
-            if(solve(board,i,j+1))return true;
-            board[i][j]='.';
         }
+
+        solve(board, 0, 0, rows, column, box);
+    }
+
+private:
+    bool solve(vector<vector<char>>& board, int i, int j,
+               vector<vector<bool>>& rows, vector<vector<bool>>& column,
+               vector<vector<bool>>& box) {
+        if (i == 9) return true; // all rows filled
+        if (j == 9) return solve(board, i + 1, 0, rows, column, box); // next row
+        if (board[i][j] != '.') return solve(board, i, j + 1, rows, column, box); // skip preset cell
+
+        int b = (i / 3) * 3 + (j / 3);
+        for (char ch = '1'; ch <= '9'; ch++) {
+            int d = ch - '1';
+            if (!rows[i][d] && !column[j][d] && !box[b][d]) {
+                board[i][j] = ch;
+                rows[i][d] = column[j][d] = box[b][d] = true;
+
+                if (solve(board, i, j + 1, rows, column, box)) return true;
+
+                // Backtrack if this choice didn't lead to a solution
+                board[i][j] = '.';
+                rows[i][d] = column[j][d] = box[b][d] = false;
+            }
+        }
+
         return false;
     }
 };
