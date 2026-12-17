@@ -2,9 +2,7 @@ class Solution {
 public:
     void solveSudoku(vector<vector<char>>& board) 
     {
-        ios::sync_with_stdio(false);
         solve(board,0,0);
-        //cout<<board;
     }
     bool solve(vector<vector<char>>& board,int i,int j)
     {
@@ -24,8 +22,10 @@ public:
             int row=(i/3)*3,col=(j/3)*3;
             for(int r=row;r<row+3;r++)
             {
+                if(r==i)continue;
              for(int cl=col;cl<col+3;cl++)
              {
+                if(cl==j)continue;
                 if(board[r][cl]==c){possible=false;break;}
              }
              if(!possible)break;
