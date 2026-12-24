@@ -19,11 +19,11 @@ public:
         while(true)
         {
            p2->next=p1;
+           if(p3==nullptr)break;
            p1=p2;
            p2=p3;
-           if(p3==nullptr)break;
            p3=p3->next;
         }
-        return p1;
+        return p2;
     }
 };
