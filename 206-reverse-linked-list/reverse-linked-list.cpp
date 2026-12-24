@@ -12,18 +12,14 @@ class Solution {
 public:
     ListNode* reverseList(ListNode* head) 
     {
-        if(head==nullptr || head->next==nullptr)return head;
-        ListNode* p1=nullptr;
-        ListNode* p2=head;
-        ListNode* p3=head->next;
-        while(true)
-        {
-           p2->next=p1;
-           if(p3==nullptr)break;
-           p1=p2;
-           p2=p3;
-           p3=p3->next;
-        }
-        return p2;
+        // Recursive approach
+       if (head == nullptr || head->next == nullptr) return head;
+        
+        ListNode* temp;
+        temp=reverseList(head->next);
+        head->next->next=head;
+        head->next=nullptr;
+        return temp; // temp becomes the head in base case so return it
+        
     }
 };
