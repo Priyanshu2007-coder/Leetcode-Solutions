@@ -12,18 +12,15 @@ class Solution {
 public:
     ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) 
     {
-        ListNode* head1=l1;
-        ListNode* head2=l2;
-
-        int c=0,q=0,s=0;
-        s=head1->val+head2->val+c; 
+        int s=0,c=0;
+        s=l1->val+l2->val+c; 
         c=s/10;
 
         ListNode* headans=new ListNode(s%10);
         ListNode* tempans=headans;
 
-        ListNode* temp1=head1->next;
-        ListNode* temp2=head2->next;
+        ListNode* temp1=l1->next;
+        ListNode* temp2=l2->next;
 
         while(temp1!=nullptr || temp2!=nullptr)
         {
