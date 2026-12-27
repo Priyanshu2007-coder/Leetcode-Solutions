@@ -12,30 +12,28 @@ class Solution {
 public:
     ListNode* oddEvenList(ListNode* head) 
     {
-        if(head==nullptr || head->next==nullptr || head->next->next==nullptr) return head;
-        // dummy pointer approach: define two pointer one for odd and one for even
-        ListNode* odd=head;
-        ListNode* eve=head->next;
-        odd->next=eve->next;
-        ListNode* tempodd=odd->next; int cnt=3;
-        ListNode* tempev=eve;
-        ListNode* temp=tempodd;
-        while(temp->next!=nullptr)
-        {
-           temp=temp->next;
-           cnt++;
-           if(cnt%2)
-           {
-             tempodd->next=temp;
-             tempodd=tempodd->next;
-           }
-           else{
-            tempev->next=temp;
-            tempev=tempev->next;
-           }
-        }
-        tempodd->next=eve;
-        tempev->next=nullptr;
-        return head;
+       //inplace manipulation: two pointers
+       if(head==nullptr || head->next==nullptr || head->next->next==nullptr) return head;
+       ListNode* odd=head;
+       ListNode* eve=head->next;
+       ListNode* temp=eve;
+       int cnt=2;
+       while(odd->next!=nullptr && eve->next!=nullptr)
+       {
+          cnt++;
+          if(cnt%2)
+          {
+            odd->next=eve->next;
+            odd=odd->next;
+          }
+          else
+          {
+            eve->next=odd->next;
+            eve=eve->next;
+          }
+       }
+       eve->next=nullptr;
+       odd->next=temp;
+       return head;
     }
 };
