@@ -20,19 +20,19 @@ public:
        int cnt=2;
        while(odd->next!=nullptr && eve->next!=nullptr)
        {
-          cnt++;
-          if(cnt%2)
-          {
+        //   cnt++;
+        //   if(cnt%2)
+        //   {
             odd->next=eve->next;
             odd=odd->next;
-          }
-          else
-          {
+        //   }
+        //   else
+        //   {
             eve->next=odd->next;
             eve=eve->next;
-          }
+        //  }
        }
-       eve->next=nullptr;
+       //eve->next=nullptr;
        odd->next=temp;
        return head;
     }
