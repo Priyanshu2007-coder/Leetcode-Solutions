@@ -14,9 +14,8 @@ public:
         // there is possibility of removing the head also so use dummy node as sentinel
         // ONE PASS SOLUTION - USE Fast and Slow Pointers 
         if(head==nullptr || head->next==nullptr)return nullptr;
-        ListNode dummy(-1,head);
-        ListNode* slow=&dummy;
-        ListNode* fast=&dummy;
+        ListNode* slow=head;
+        ListNode* fast=head;
         for(int i=1;i<=n+1;i++)
         {
             if(fast==nullptr)return head->next;
@@ -31,6 +30,6 @@ public:
         slow->next=slow->next->next;
         delete fast;
         fast=nullptr;
-        return dummy.next;
+        return head;
     }
 };
