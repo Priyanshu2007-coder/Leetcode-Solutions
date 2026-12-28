@@ -27,10 +27,10 @@ public:
             slow=slow->next;
             fast=fast->next;
         }
-        ListNode* del=slow->next;
+        fast=slow->next;
         slow->next=slow->next->next;
-        delete del;
-        del=nullptr;
+        delete fast;
+        fast=nullptr;
         return dummy.next;
     }
 };
