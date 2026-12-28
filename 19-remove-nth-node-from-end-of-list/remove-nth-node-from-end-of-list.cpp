@@ -12,28 +12,25 @@ class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
         // there is possibility of removing the head also so use dummy node as sentinel
-        if(head==nullptr)return head;
-        if(head->next==nullptr && n==1)return nullptr;
-        ListNode dummynode(-1);
-        dummynode.next=head;
-        int sz=0;
-        while(head!=nullptr)
+        // ONE PASS SOLUTION - USE Fast and Slow Pointers 
+        if(head==nullptr || head->next==nullptr)return nullptr;
+        ListNode dummy(-1,head);
+        ListNode* slow=&dummy;
+        ListNode* fast=&dummy;
+        for(int i=1;i<=n+1;i++)
         {
-            sz++;
-            head=head->next;
+            if(fast==nullptr)return head->next;
+            fast=fast->next;
         }
-        if(n==sz)return dummynode.next->next;
-        ListNode* temp=&dummynode;
-        while(temp!=nullptr)
+        while(fast!=nullptr)
         {
-            if(sz==n)break;
-            temp=temp->next;
-            sz--;
+            slow=slow->next;
+            fast=fast->next;
         }
-        head=temp->next;
-        temp->next=temp->next->next;
-        delete head;
-        head=nullptr;
-        return dummynode.next;
+        ListNode* del=slow->next;
+        slow->next=slow->next->next;
+        delete del;
+        del=nullptr;
+        return dummy.next;
     }
 };
