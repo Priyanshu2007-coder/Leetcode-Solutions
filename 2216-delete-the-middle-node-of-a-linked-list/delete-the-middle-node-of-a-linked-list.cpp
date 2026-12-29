@@ -20,8 +20,7 @@ public:
             fast=fast->next->next;
         }
         ListNode* del=slow->next;
-        slow->next=slow->next->next;
-        delete del;
+        slow->next=del->next;
         del=nullptr;
         return head;
     }
