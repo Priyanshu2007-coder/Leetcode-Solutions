@@ -13,7 +13,7 @@ public:
     ListNode* middleNode(ListNode* head) 
     {
         if(head==nullptr || head->next==nullptr)return head;
-        if(head->next->next==nullptr)return head->next;
+        // if(head->next->next==nullptr)return head->next;
         // for one pass solution we use two pointers (FAST and SLOW) 
         // by the time fast covers l slow must cover l/2 : so teps of fast = 2*slow
         ListNode* fast=head->next;
