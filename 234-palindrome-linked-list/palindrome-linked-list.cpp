@@ -10,26 +10,33 @@
  */
 class Solution {
 public:
-    bool isPalindrome(ListNode* head) {
-        if(head==nullptr || head->next==nullptr)return head;
-        int cnt=0;
-        ListNode* temp=head;
-        while(temp!=nullptr)
+    ListNode* reverse(ListNode* head)
+    {
+      if(head->next==nullptr)return head;
+      ListNode* temp=reverse(head->next);
+      head->next->next=head;
+      head->next=nullptr;
+      return temp;
+    }
+    bool isPalindrome(ListNode* head) 
+    {
+        if(head->next==nullptr)return head;
+        ListNode* fast=head->next;
+        ListNode* slow=head;
+        // For checking the palindrome reverse half of the linked list then check for elements
+        while(fast!=nullptr && fast->next!=nullptr)
         {
-            cnt++;
-            temp=temp->next;
+            slow=slow->next;
+            fast=fast->next->next;
         }
-        temp=head;
-        int arr[cnt];
-        int i=0;
-        while(temp!=nullptr)
+        fast=reverse(slow->next);
+        slow=head;
+        while(fast!=nullptr)
         {
-            arr[i]=temp->val;
-            i++; temp=temp->next;
+            if(slow->val!=fast->val)return false;
+            slow=slow->next;
+            fast=fast->next;
         }
-        i=0;
-        for(i=0;i<cnt/2;i++)
-         if(arr[i]!=arr[cnt-1-i])return false;
-        return true; 
+        return true;
     }
 };
